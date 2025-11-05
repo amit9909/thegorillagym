@@ -14,7 +14,7 @@ app = Flask(__name__)
 # NOTE: Replace 'YOUR_MYSQL_PASSWORD' with the password you set in the Databases tab.
 app.config['MYSQL_HOST'] = 'thegorillagym.mysql.pythonanywhere-services.com'
 app.config['MYSQL_USER'] = 'thegorillagym'
-app.config['MYSQL_PASSWORD'] = 'YOUR_MYSQL_PASSWORD' # <--- YAHAN PASSWORD DAALIYE
+app.config['MYSQL_PASSWORD'] = '@ItBitc6750625' # <--- YAHAN PASSWORD DAALIYE
 app.config['MYSQL_DB'] = 'thegorillagym$gymdb' # <--- YAHAN DB NAME, syntax: username$dbname
 mysql = MySQL(app)
 
