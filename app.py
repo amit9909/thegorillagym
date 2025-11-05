@@ -9,14 +9,16 @@ import os
 
 app = Flask(__name__)
 
-# MySQL Configuration
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = '@Amit9909'  # Replace with your actual password
-app.config['MYSQL_DB'] = 'gymdb'
+# --- ZAROORI CHANGE: LIVE MYSQL CONFIGURATION ---
+# NOTE: Replace 'thegorillagym' with your actual PythonAnywhere username if different.
+# NOTE: Replace 'YOUR_MYSQL_PASSWORD' with the password you set in the Databases tab.
+app.config['MYSQL_HOST'] = 'thegorillagym.mysql.pythonanywhere-services.com'
+app.config['MYSQL_USER'] = 'thegorillagym'
+app.config['MYSQL_PASSWORD'] = 'YOUR_MYSQL_PASSWORD' # <--- YAHAN PASSWORD DAALIYE
+app.config['MYSQL_DB'] = 'thegorillagym$gymdb' # <--- YAHAN DB NAME, syntax: username$dbname
 mysql = MySQL(app)
 
-# Mail Configuration
+# Mail Configuration (Yehi settings rehne denge)
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
@@ -172,7 +174,7 @@ def fitness_chart():
                            basic_schedule=basic_schedule,
                            standard_schedule=standard_schedule,
                            premium_schedule=premium_schedule)
-  
+     
 @app.route('/delete_message/<int:msg_id>', methods=['POST'])
 def delete_message(msg_id):
     if 'user_id' not in session:
@@ -237,5 +239,6 @@ def delete_member(member_id):
     flash("Member deleted successfully!", "success")
     return redirect('/admin')
 
+# --- ZAROORI CHANGE: Aapko 'debug=True' hataana hoga ---
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
