@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - FitLife Gym</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+  <style>
+    th { cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  {% include 'navbar.html' %}
+
+  <div class="container my-5">
+    <h2 class="text-center fw-bold mb-4">Admin Dashboard - Members</h2>
+
+    <input class="form-control mb-4" id="searchInput" type="text" placeholder="Search by Name or Email...">
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th onclick="sortTable(0)">ID 🔃</th>
+            <th onclick="sortTable(1)">Name 🔃</th>
+            <th onclick="sortTable(2)">Email 🔃</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="membersTable">
+          {% for m in members %}
+          <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+            <td>{{ m[2] }}</td>
+            <td>
+              <form method="POST" action="/delete_member/{{ m[0] }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this member?')">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Contact Messages Section -->
+  <div class="container my-5">
+    <hr class="my-5">
+    <h2 class="text-center fw-bold mb-4">Contact Messages</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for msg in messages %}
+          <tr>
+            <td>{{ msg[0] }}</td>
+            <td>{{ msg[1] }}</td>
+            <td>{{ msg[2] }}</td>
+            <td>{{ msg[3] }}</td>
+            <td>
+              <a href="mailto:{{ msg[2] }}?subject=Reply from FitLife Gym&body=Hi {{ msg[1] }},%0D%0A%0D%0AThank you for contacting us!" class="btn btn-success btn-sm mb-1">Reply</a>
+
+              <form method="POST" action="/delete_message/{{ msg[0] }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm mb-2" onclick="return confirm('Are you sure you want to delete this message?')">Delete</button>
+              </form>
+
+              <form method="POST" action="/send_reply">
+                <input type="hidden" name="email" value="{{ msg[2] }}">
+                <input type="text" name="subject" placeholder="Subject" class="form-control mb-2" required>
+                <textarea name="message" class="form-control mb-2" placeholder="Your reply..." required></textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Send Reply</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container mt-3">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% include 'footer.html' %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      const value = this.value.toLowerCase();
+      const rows = document.querySelectorAll("#membersTable tr");
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(value) ? "" : "none";
+      });
+    });
+
+    function sortTable(n) {
+      const table = document.querySelector("table");
+      let switching = true;
+      let dir = "asc";
+      let switchcount = 0;
+
+      while (switching) {
+        switching = false;
+        const rows = table.rows;
+        for (let i = 1; i < rows.length - 1; i++) {
+          let shouldSwitch = false;
+          let x = rows[i].getElementsByTagName("TD")[n];
+          let y = rows[i + 1].getElementsByTagName("TD")[n];
+          let xVal = x.textContent.trim().toLowerCase();
+          let yVal = y.textContent.trim().toLowerCase();
+
+          if ((dir == "asc" && xVal > yVal) || (dir == "desc" && xVal < yVal)) {
+            shouldSwitch = true;
+            break;
+          }
+        }
+        if (shouldSwitch) {
+          rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+          switching = true;
+          switchcount++;
+        } else if (switchcount == 0 && dir == "asc") {
+          dir = "desc";
+          switching = true;
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>

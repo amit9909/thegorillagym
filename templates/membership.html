@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Membership Plans - The Gorilla Gym</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container my-5">
+  <h2 class="text-center mb-4">Choose Your Membership Plan</h2>
+
+  <!-- Tabs for Duration -->
+  <ul class="nav nav-tabs justify-content-center mb-4" id="planTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly" type="button" role="tab">Monthly</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="quarterly-tab" data-bs-toggle="tab" data-bs-target="#quarterly" type="button" role="tab">Quarterly</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="half-tab" data-bs-toggle="tab" data-bs-target="#half" type="button" role="tab">Half-Yearly</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="yearly-tab" data-bs-toggle="tab" data-bs-target="#yearly" type="button" role="tab">Yearly</button>
+    </li>
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content" id="planTabsContent">
+
+    <!-- Monthly -->
+    <div class="tab-pane fade show active" id="monthly" role="tabpanel">
+      <div class="row">
+        {% for plan, price in [('Basic', '₹999'), ('Standard', '₹1499'), ('Premium', '₹1999')] %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <h4 class="card-title">{{ plan }} Plan</h4>
+              <h2 class="text-success">{{ price }} / month</h2>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>✔ Gym Access</li>
+                <li>✔ Locker</li>
+                <li>{{ '✔ Trainer Support' if plan != 'Basic' else '✖ Trainer Support' }}</li>
+              </ul>
+              <a href="/payment?plan={{ plan }}&price={{ price }}&duration=monthly" class="btn btn-primary">Purchase Plan</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Quarterly -->
+    <div class="tab-pane fade" id="quarterly" role="tabpanel">
+      <div class="row">
+        {% for plan, price in [('Basic', '₹2499'), ('Standard', '₹3499'), ('Premium', '₹4499')] %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <h4 class="card-title">{{ plan }} Plan</h4>
+              <h2 class="text-success">{{ price }} / 3 months</h2>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>✔ Equipment Access</li>
+                <li>✔ Locker</li>
+                <li>{{ '✔ Trainer + Diet' if plan == 'Premium' else '✖ Trainer + Diet' }}</li>
+              </ul>
+              <a href="/payment?plan={{ plan }}&price={{ price }}&duration=quarterly" class="btn btn-primary">Purchase Plan</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Half-Yearly -->
+    <div class="tab-pane fade" id="half" role="tabpanel">
+      <div class="row">
+        {% for plan, price in [('Basic', '₹4499'), ('Standard', '₹6499'), ('Premium', '₹8499')] %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <h4 class="card-title">{{ plan }} Plan</h4>
+              <h2 class="text-success">{{ price }} / 6 months</h2>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>✔ Gym + Locker</li>
+                <li>✔ Fitness Chart</li>
+                <li>{{ '✔ Weekly Trainer' if plan != 'Basic' else '✖ Trainer' }}</li>
+              </ul>
+              <a href="/payment?plan={{ plan }}&price={{ price }}&duration=halfyearly" class="btn btn-primary">Purchase Plan</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Yearly -->
+    <div class="tab-pane fade" id="yearly" role="tabpanel">
+      <div class="row">
+        {% for plan, price in [('Basic', '₹7999'), ('Standard', '₹9999'), ('Premium', '₹12999')] %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              <h4 class="card-title">{{ plan }} Plan</h4>
+              <h2 class="text-success">{{ price }} / year</h2>
+              <ul class="list-unstyled mt-3 mb-4">
+                <li>✔ All Access</li>
+                <li>✔ Free Diet & Locker</li>
+                <li>✔ Unlimited Trainer</li>
+              </ul>
+              <a href="/payment?plan={{ plan }}&price={{ price }}&duration=yearly" class="btn btn-primary">Purchase Plan</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% include 'footer.html' %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
