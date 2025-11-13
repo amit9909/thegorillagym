@@ -15,15 +15,15 @@ app = Flask(__name__)
 app.config['MYSQL_HOST'] = 'thegorillagym.mysql.pythonanywhere-services.com'
 app.config['MYSQL_USER'] = 'thegorillagym'
 app.config['MYSQL_PASSWORD'] = '@ItBitc6750625' # <--- YAHAN PASSWORD DAALIYE
-app.config['MYSQL_DB'] = 'thegorillagym$gymdb' # <--- YAHAN DB NAME, syntax: username$dbname
+app.config['MYSQL_DB'] = 'thegorillagym$gymdefault' # <--- YAHAN DB NAME, syntax: username$dbname
 mysql = MySQL(app)
 
 # Mail Configuration (Yehi settings rehne denge)
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'kairati0553@gmail.com'
-app.config['MAIL_PASSWORD'] = 'olkr jomo ehsy urjr'  # Gmail App Password
+app.config['MAIL_USERNAME'] = 'thegorillagymbrh@gmail.com'
+app.config['MAIL_PASSWORD'] = 'olkrjomoehsyurjr'  # Gmail App Password
 mail = Mail(app)
 
 app.secret_key = 'your_secret_key'
@@ -203,8 +203,8 @@ def send_reply():
     subject = request.form['subject']
     message_body = request.form['message']
 
-    from_email = 'kairati0553@gmail.com'
-    password = 'olkr jomo ehsy urjr'  # Use Gmail App Password
+    from_email = 'thegorillagymbrh@gmail.com'
+    password = 'olkrjomoehsyurjr'  # Use Gmail App Password
 
     msg = MIMEMultipart()
     msg['From'] = from_email
