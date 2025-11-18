@@ -9,21 +9,19 @@ import os
 
 app = Flask(__name__)
 
-# --- ZAROORI CHANGE: LIVE MYSQL CONFIGURATION ---
-# NOTE: Replace 'thegorillagym' with your actual PythonAnywhere username if different.
-# NOTE: Replace 'YOUR_MYSQL_PASSWORD' with the password you set in the Databases tab.
+# --- FINAL WORKING MYSQL CONFIGURATION (MUST BE 100% ACCURATE) ---
 app.config['MYSQL_HOST'] = 'thegorillagym.mysql.pythonanywhere-services.com'
 app.config['MYSQL_USER'] = 'thegorillagym'
-app.config['MYSQL_PASSWORD'] = '@ItBitc6750625' # <--- YAHAN PASSWORD DAALIYE
-app.config['MYSQL_DB'] = 'thegorillagym$gymdefault' # <--- YAHAN DB NAME, syntax: username$dbname
+app.config['MYSQL_PASSWORD'] = '@ItBitc6750625' # <--- YOUR MYSQL PASSWORD
+app.config['MYSQL_DB'] = 'thegorillagym$default' # <--- FINAL CORRECT DB NAME
 mysql = MySQL(app)
 
-# Mail Configuration (Yehi settings rehne denge)
+# Mail Configuration
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USERNAME'] = 'thegorillagymbrh@gmail.com'
-app.config['MAIL_PASSWORD'] = 'olkrjomoehsyurjr'  # Gmail App Password
+app.config['MAIL_PASSWORD'] = 'olkrjomoehsyurjr' # <--- YOUR GMAIL APP PASSWORD (BINA SPACES KE)
 mail = Mail(app)
 
 app.secret_key = 'your_secret_key'
@@ -204,7 +202,7 @@ def send_reply():
     message_body = request.form['message']
 
     from_email = 'thegorillagymbrh@gmail.com'
-    password = 'olkrjomoehsyurjr'  # Use Gmail App Password
+    password = 'olkrjomoehsyurjr'  # Use Gmail App Password (BINA SPACES KE)
 
     msg = MIMEMultipart()
     msg['From'] = from_email
@@ -239,6 +237,6 @@ def delete_member(member_id):
     flash("Member deleted successfully!", "success")
     return redirect('/admin')
 
-# --- ZAROORI CHANGE: Aapko 'debug=True' hataana hoga ---
 if __name__ == '__main__':
+    # Debug mode production mein hata diya gaya hai
     app.run()
