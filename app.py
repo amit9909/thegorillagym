@@ -9,11 +9,13 @@ import os
 
 app = Flask(__name__)
 
-# --- FINAL WORKING MYSQL CONFIGURATION (MUST BE 100% ACCURATE) ---
+# --- FINAL MYSQL CONFIGURATION ---
 app.config['MYSQL_HOST'] = 'thegorillagym.mysql.pythonanywhere-services.com'
 app.config['MYSQL_USER'] = 'thegorillagym'
-app.config['MYSQL_PASSWORD'] = '@ItBitc6750625' # <--- YOUR MYSQL PASSWORD
-app.config['MYSQL_DB'] = 'thegorillagym$default' # <--- FINAL CORRECT DB NAME
+
+# 🔑 [CHANGE 1]: YAHAN APNA MYSQL PASSWORD DAALIYE
+app.config['MYSQL_PASSWORD'] = '***YOUR_MYSQL_PASSWORD_HERE***' 
+app.config['MYSQL_DB'] = 'thegorillagym$default' 
 mysql = MySQL(app)
 
 # Mail Configuration
@@ -21,7 +23,9 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USERNAME'] = 'thegorillagymbrh@gmail.com'
-app.config['MAIL_PASSWORD'] = 'olkrjomoehsyurjr' # <--- YOUR GMAIL APP PASSWORD (BINA SPACES KE)
+
+# 🔑 [CHANGE 2]: YAHAN APNA GMAIL APP PASSWORD DAALIYE (BINA SPACES KE)
+app.config['MAIL_PASSWORD'] = '***YOUR_GMAIL_APP_PASSWORD_HERE***' 
 mail = Mail(app)
 
 app.secret_key = 'your_secret_key'
@@ -238,5 +242,4 @@ def delete_member(member_id):
     return redirect('/admin')
 
 if __name__ == '__main__':
-    # Debug mode production mein hata diya gaya hai
     app.run()
